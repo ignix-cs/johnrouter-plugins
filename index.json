@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "plugins": [
+    {
+      "manifest": {
+        "api_version": 1,
+        "id": "event-webhook",
+        "name": "Webhook 通知",
+        "description": "将已授权的网关事件发送至指定的 Webhook。",
+        "version": "1.0.0",
+        "hooks": [
+          "on_event"
+        ],
+        "capabilities": [
+          "event_notification"
+        ]
+      },
+      "maintainer": "ign1x-cs",
+      "artifact": "https://raw.githubusercontent.com/ign1x-cs/johnrouter-plugins/v1.0.0/webhook.mjs",
+      "sha256": "e418b1bc3646a201bcb4729b4d9ba377c28ade214f7d0287ea9a46069ae62855"
+    },
+    {
+      "manifest": {
+        "api_version": 1,
+        "id": "oauth-adapter",
+        "name": "OAuth 适配器",
+        "version": "1.0.0",
+        "capabilities": [
+          "upstream_adapter"
+        ]
+      },
+      "maintainer": "ign1x-cs",
+      "artifact": "https://raw.githubusercontent.com/ign1x-cs/johnrouter-plugins/v1.0.0/oauth.mjs",
+      "sha256": "6ac2319d6f2b8277cbe4d4ab4b0864a60686c1401de85aa81b31e302bf488c2c"
+    }
+  ]
+}
