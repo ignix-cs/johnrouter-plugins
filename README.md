@@ -1,32 +1,27 @@
-# JohnRouter 外部服务
+# JohnRouter 官方插件源
 
-仓库提供 API v1 插件目录 `index.json`。每个插件独立部署。
+在 JohnRouter 的插件页添加以下地址，点击「发现插件」。
 
-| 插件 | 运行环境 | 接入方式 |
-| --- | --- | --- |
-| [GPT 上下文恢复](ContextRecovery.md) | Rust 静态可执行文件 | `before_request` |
-| [Webhook 通知](#webhook-通知) | Node.js 24.2+ | `on_event` |
-| [OAuth 适配器](OAuth.md) | Node.js 24.2+ | Bearer 上游 |
+```text
+https://github.com/ignix-cs/johnrouter-plugins
+```
 
-## 选用与升级
+网关读取根目录的 [index.json](index.json) 获取插件清单、权限、版本、下载地址和 SHA-256。需要固定目录版本时可使用[带标签的清单](https://raw.githubusercontent.com/ignix-cs/johnrouter-plugins/v1.1.1/index.json)。
 
-1. 在网关插件页添加 `https://github.com/ignix-cs/johnrouter-plugins` 或指向公开 `index.json` 的 HTTPS 地址，点击「发现插件」。
-2. 查阅插件权限，独立核对维护者和发布版本。下载对应版本的发布物，用 `sha256sum` 比对目录摘要。目录和文件来自同一发布者，摘要不能替代来源审核。
-3. 使用专用账户单独启动所选服务。用密钥管理工具注入凭据，每个服务使用不同的 `PLUGIN_TOKEN`。默认只在本机监听，跨主机访问应使用 TLS 和网络访问限制。
-4. 在插件页选择「接入已部署服务」，填写网关可访问的地址和服务密钥，按需授权。网关通过 `GET /manifest` 检查声明。升级时先检查新权限与摘要，再替换服务并更新登记。
+## 插件与部署文档
 
-## GPT 上下文恢复
+| 插件 | 独立仓库 | 运行环境 | 接入方式 |
+| --- | --- | --- | --- |
+| GPT 上下文恢复 | [context-recovery-johnrouter-plugin](https://github.com/ignix-cs/context-recovery-johnrouter-plugin) | Rust 静态可执行文件 | `before_request` |
+| Webhook 通知 | [event-webhook-johnrouter-plugin](https://github.com/ignix-cs/event-webhook-johnrouter-plugin) | Node.js 24.2+ | `on_event` |
+| OAuth 适配器 | [oauth-adapter-johnrouter-plugin](https://github.com/ignix-cs/oauth-adapter-johnrouter-plugin) | Node.js 24.2+ | Bearer 上游 |
 
-切换 GPT 渠道或模型时，如果客户端仍携带可见的 Responses 历史，可用这个插件处理 `invalid_encrypted_content`。详见[安装、启用范围与恢复限制](ContextRecovery.md)。运行 `cargo test --locked` 检查 Rust 插件。
+1. 选择插件，核对维护者、权限和版本。从对应仓库下载发布物，用 `sha256sum` 比对目录摘要。
+2. 按独立仓库的说明部署服务。每个服务使用独立的 `PLUGIN_TOKEN`，跨主机连接使用 TLS 并限制访问。
+3. 在插件页选择「接入已部署服务」，填写服务地址、密钥和配置，按需授权。网关通过 `GET /manifest` 核对插件声明。升级前重新核对权限和摘要。
 
-## Webhook 通知
+## 维护约定
 
-设置 `PLUGIN_TOKEN` 和 `WEBHOOK_URL`，执行 `node webhook.mjs`。服务默认监听 `127.0.0.1:8787`，可通过 `LISTEN_HOST` 指定监听地址。登记后授权 `on_event`，将超时设为 5000 毫秒。
+每个插件使用独立的 `<功能名>-johnrouter-plugin` 仓库维护源码、测试、部署文档和版本发布。先发布插件，再将对应版本的清单、固定下载地址和 SHA-256 登记到本仓库的 `index.json`。插件版本和目录版本分别管理。
 
-服务对事件接收端发出 JSON POST，包含 `source`、`kind`、`target`、`message`、`timestamp_ms`、`text`、`content`。投递超时为 4 秒，不跟随重定向。目标返回非 2xx 或网络失败时向网关返回 502。只向可信接收端发送事件。
-
-## OAuth 适配器
-
-详见 [OAuth.md](OAuth.md)。单个进程处理一个已授权账号的标准令牌刷新。将适配器作为 Bearer 上游加入路由，无需授予事件或请求钩子。
-
-运行 `node --test` 检查 Webhook 和 OAuth 的目录记录、文件摘要和模拟服务。
+从目录 `v1.1.1` 起，三个插件都由各自的仓库提供下载。原目录 `v1.0.0` 和 `v1.1.0` 的标签和下载链接保留，已有部署无需迁移。

@@ -16,7 +16,7 @@
         ]
       },
       "maintainer": "ignix-cs",
-      "artifact": "https://raw.githubusercontent.com/ignix-cs/johnrouter-plugins/v1.0.0/webhook.mjs",
+      "artifact": "https://github.com/ignix-cs/event-webhook-johnrouter-plugin/releases/download/v1.0.0/webhook.mjs",
       "sha256": "e418b1bc3646a201bcb4729b4d9ba377c28ade214f7d0287ea9a46069ae62855"
     },
     {
@@ -30,7 +30,7 @@
         ]
       },
       "maintainer": "ignix-cs",
-      "artifact": "https://raw.githubusercontent.com/ignix-cs/johnrouter-plugins/v1.0.0/oauth.mjs",
+      "artifact": "https://github.com/ignix-cs/oauth-adapter-johnrouter-plugin/releases/download/v1.0.0/oauth.mjs",
       "sha256": "6ac2319d6f2b8277cbe4d4ab4b0864a60686c1401de85aa81b31e302bf488c2c"
     },
     {
@@ -53,7 +53,7 @@
         ]
       },
       "maintainer": "ignix-cs",
-      "artifact": "https://github.com/ignix-cs/johnrouter-plugins/releases/download/v1.1.0/context-recovery-x86_64-unknown-linux-musl",
+      "artifact": "https://github.com/ignix-cs/context-recovery-johnrouter-plugin/releases/download/v1.1.0/context-recovery-x86_64-unknown-linux-musl",
       "sha256": "c1620970683338630329d3c0f2d5e264c3a4e3033fda0ed72832850b6f1b0cf3"
     }
   ]
