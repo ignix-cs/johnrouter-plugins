@@ -32,6 +32,29 @@
       "maintainer": "ignix-cs",
       "artifact": "https://raw.githubusercontent.com/ignix-cs/johnrouter-plugins/v1.0.0/oauth.mjs",
       "sha256": "6ac2319d6f2b8277cbe4d4ab4b0864a60686c1401de85aa81b31e302bf488c2c"
+    },
+    {
+      "manifest": {
+        "api_version": 1,
+        "id": "context-recovery",
+        "name": "GPT 上下文恢复",
+        "description": "从 Responses 请求中的可见消息、推理摘要和工具记录恢复跨渠道、跨模型上下文。",
+        "version": "1.1.0",
+        "hooks": [
+          "before_request"
+        ],
+        "config_schema": [
+          {
+            "key": "client_keys",
+            "label": "允许恢复的客户端密钥名称",
+            "required": true,
+            "type": "array"
+          }
+        ]
+      },
+      "maintainer": "ignix-cs",
+      "artifact": "https://github.com/ignix-cs/johnrouter-plugins/releases/download/v1.1.0/context-recovery-x86_64-unknown-linux-musl",
+      "sha256": "c1620970683338630329d3c0f2d5e264c3a4e3033fda0ed72832850b6f1b0cf3"
     }
   ]
 }
